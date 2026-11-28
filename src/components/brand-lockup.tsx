@@ -13,7 +13,7 @@ export function BrandLockup({ className, showRole = true }: BrandLockupProps) {
         aria-hidden="true"
         className="brand-lockup__mark"
         height={48}
-        src="/images/dr-r.jpg"
+        src="/images/dr-r.png"
         width={48}
       />
       <span className="brand-lockup__text">

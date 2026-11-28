@@ -1730,12 +1730,7 @@ main {
   display: block;
   width: 46px;
   height: 46px;
-  border-radius: 12px;
-  background: #000000;
-  box-shadow:
-    0 0 0 1px rgba(128, 255, 0, 0.38),
-    0 0 18px rgba(128, 255, 0, 0.45),
-    0 0 46px rgba(128, 255, 0, 0.25);
+  filter: drop-shadow(0 0 6px rgba(128, 255, 0, 0.55)) drop-shadow(0 0 12px rgba(128, 255, 0, 0.3));
 }
 
 .brand-lockup__text {
@@ -1908,25 +1903,27 @@ main {
   }
 }
 
-.site-header__brand {
-  position: relative;
-  isolation: isolate;
-}
-
-.site-header__brand::before {
+.site-header::before {
   content: '';
   position: absolute;
+  inset: 0;
   z-index: -1;
-  left: -70px;
-  top: 50%;
-  width: 380px;
-  height: 120px;
-  transform: translateY(-50%);
-  background: radial-gradient(
-    ellipse at 80px 50%,
-    rgba(128, 255, 0, 0.34) 0%,
-    rgba(128, 255, 0, 0.12) 42%,
-    rgba(128, 255, 0, 0) 72%
-  );
   pointer-events: none;
+  background: radial-gradient(
+    circle 78px at calc(max(1rem, (100% - var(--shell)) / 2) + 23px) 50%,
+    rgba(128, 255, 0, 0.42) 0%,
+    rgba(128, 255, 0, 0.16) 45%,
+    rgba(128, 255, 0, 0) 100%
+  );
+}
+
+@media (max-width: 640px) {
+  .site-header::before {
+    background: radial-gradient(
+      circle 78px at calc(max(0.625rem, (100% - var(--shell)) / 2) + 20px) 50%,
+      rgba(128, 255, 0, 0.42) 0%,
+      rgba(128, 255, 0, 0.16) 45%,
+      rgba(128, 255, 0, 0) 100%
+    );
+  }
 }
