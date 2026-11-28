@@ -286,6 +286,8 @@ export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
     reportTvStatus(isTvActive ? status : 'idle');
   }, [isTvActive, reportTvStatus, status]);
 
+  useEffect(() => stopTv, [stopTv]);
+
   useEffect(() => {
     const onToggle = () => void toggleRef.current();
     window.addEventListener(LIVE_TV_TOGGLE_EVENT, onToggle);
