@@ -41,6 +41,6 @@ npm run build
 ## Notas
 
 - El audio en vivo usa el stream canónico de deibisromero.com (`stream.ipstream.cl/8008/stream`).
-- La señal TV de estación usa HLS (`video.ipstream.cl`); Minuto en la Noticia usa el embed tvstream.cl.
+- La señal TV de estación es la de tvstream.cl que Deibis usa en elradartv.cl (id `xzfsepkbtx`); el portal lee la fuente actual del `playerInfo` del propio reproductor. El feed antiguo de `video.ipstream.cl` ya no se usa.
 - Los demos de voz apuntan a clips publicados en la galería Sonidos (YouTube) de deibisromero.com.
 - Redes sincronizadas: Instagram (@deibisromero / @elradar_oficial), Twitch (@elradartv), YouTube, TikTok, Facebook y X.

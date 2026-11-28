@@ -52,7 +52,7 @@ export default function ElRadarTvPage() {
         <SectionHeading
           eyebrow="TV · Estación"
           title="Señal de video de la estación"
-          description="HLS de la estación (ipstream) — la señal previa que ya funcionaba. Distinta de Minuto y de la radio."
+          description="La señal oficial de El Radar TV (tvstream.cl), la misma que se ve en elradartv.cl. Distinta de la radio."
         />
         <LiveTvPlayer />
       </section>

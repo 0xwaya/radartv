@@ -121,10 +121,10 @@ export const instagramHighlights = [
 ];
 
 /**
- * Three distinct live signals — do not cross-wire these:
- * 1) Radio audio  → liveTrack / radioStreamUrl (ipstream MP3)
- * 2) Station TV   → stationLiveHlsUrl (ipstream HLS — previous working player)
- * 3) Minuto news  → minutoEmbed* (tvstream.cl iframe Deibis sent)
+ * Live signals, matching what Deibis runs on deibisromero.com and elradartv.cl:
+ * 1) Radio audio → liveTrack / radioStreamUrl (ipstream MP3, same as the deibisromero.com player)
+ * 2) Station TV  → tvstream.cl feed `xzfsepkbtx` (same player as elradartv.cl)
+ * 3) Minuto news → minutoEmbed* (tvstream.cl iframe)
  */
 
 /** 1) El Radar Radio — single audio stream URL (canonical on deibisromero.com). */
@@ -141,10 +141,20 @@ export const liveTrack: Track = {
   externalUrl: radioStreamUrl,
 };
 
-/** 2) Señal de la estación — live TV HLS that was working before the tvstream swap. */
+/** tvstream.cl player id Deibis uses on elradartv.cl (change here if he rotates it). */
+const tvstreamPlayerId = process.env.NEXT_PUBLIC_TVSTREAM_ID?.trim() || 'xzfsepkbtx';
+const tvstreamPanel = 'https://panel.tvstream.cl:2020';
+
+/** Official hosted player page — what elradartv.cl embeds. */
+export const stationEmbedUrl = `${tvstreamPanel}/VideoPlayer/${tvstreamPlayerId}`;
+
+/** JSON the tvstream player reads at load time; it holds the current HLS source. */
+export const stationPlayerInfoUrl = `${stationEmbedUrl}/playerInfo`;
+
+/** 2) Señal de la estación — current tvstream HLS feed (fallback when playerInfo is unreachable). */
 export const stationLiveHlsUrl =
   process.env.NEXT_PUBLIC_STATION_HLS_URL?.trim() ||
-  'https://video.ipstream.cl:3459/hybrid/play.m3u8';
+  `https://panel.tvstream.cl:1936/${tvstreamPlayerId}/${tvstreamPlayerId}/playlist.m3u8`;
 
 /** Primary station TV URL (HLS). Alias kept for older imports. */
 export const watchLiveUrl = stationLiveHlsUrl;
@@ -169,7 +179,7 @@ export function minutoEmbedSrc(autoplay: boolean) {
   }
 }
 
-/** @deprecated Use minutoEmbedSrc — this was mislabeled as station TV. */
+/** @deprecated Use minutoEmbedSrc. */
 export const watchLiveEmbedSrc = minutoEmbedSrc;
 /** @deprecated Use minutoEmbedSrc(true) */
 export const watchLiveEmbedUrl = minutoEmbedSrc(true);
