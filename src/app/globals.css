@@ -254,7 +254,7 @@ main {
 
 .hero-stage__portrait-img {
   object-fit: cover;
-  object-position: 35% 20%;
+  object-position: 52% 20%;
 }
 
 .hero-stage__portrait::after {

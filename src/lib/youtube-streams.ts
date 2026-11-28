@@ -23,6 +23,9 @@ const FALLBACK_STREAMS: StreamItem[] = [
   },
 ];
 
+/** Used as the hero portrait, so it is kept out of the stream grid to avoid showing it twice. */
+const HERO_VIDEO_ID = 'GH0K4hpcphc';
+
 const THUMBNAIL_SIZES = ['maxresdefault', 'sddefault'] as const;
 
 /** Prefers the largest real thumbnail; returns null rather than a stretched small one. */
@@ -69,7 +72,7 @@ export async function getTopStreams(limit = 6): Promise<StreamItem[]> {
     const items: StreamItem[] = [];
 
     const push = (videoId: string, rawTitle: string) => {
-      if (seen.has(videoId) || items.length >= limit) {
+      if (videoId === HERO_VIDEO_ID || seen.has(videoId) || items.length >= limit) {
         return;
       }
       seen.add(videoId);
