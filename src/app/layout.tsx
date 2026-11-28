@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/og-radar.png',
+        url: '/og-deibis-romero.png',
         width: 1200,
         height: 630,
         alt: 'Deibis Romero · El Radar TV',
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: 'Deibis Romero | El Radar TV',
     description:
       'Portal oficial de Deibis Romero en Chile: TV y radio en vivo, perfil profesional y contacto rápido.',
-    images: ['/og-radar.png'],
+    images: ['/og-deibis-romero.png'],
   },
 };
 
