@@ -54,7 +54,15 @@ function decodeTitle(value: string) {
     .trim();
 }
 
-export async function getTopStreams(limit = 6): Promise<StreamItem[]> {
+type StreamOptions = {
+  /** Keeps only videos whose title matches, e.g. the daily news show. */
+  titleFilter?: RegExp;
+};
+
+export async function getTopStreams(
+  limit = 6,
+  { titleFilter }: StreamOptions = {},
+): Promise<StreamItem[]> {
   try {
     const response = await fetch(STREAMS_URL, {
       next: { revalidate: 1800 },
@@ -72,13 +80,19 @@ export async function getTopStreams(limit = 6): Promise<StreamItem[]> {
     const items: StreamItem[] = [];
 
     const push = (videoId: string, rawTitle: string) => {
-      if (videoId === HERO_VIDEO_ID || seen.has(videoId) || items.length >= limit) {
+      const title = decodeTitle(rawTitle);
+      if (
+        videoId === HERO_VIDEO_ID ||
+        seen.has(videoId) ||
+        items.length >= limit ||
+        (titleFilter && !titleFilter.test(title))
+      ) {
         return;
       }
       seen.add(videoId);
       items.push({
         id: videoId,
-        title: decodeTitle(rawTitle),
+        title,
         url: `${WATCH_URL}${videoId}`,
         thumbnail: null,
       });
