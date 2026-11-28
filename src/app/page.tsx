@@ -31,7 +31,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const langSuffix = lang === 'en' ? '?lang=en' : '';
 
   const t = {
-    brand: 'El Radar TV',
+    brand: 'Deibis Romero',
     liveBadge: lang === 'es' ? 'En vivo' : 'Live',
     heroEyebrow: lang === 'es' ? 'Portal oficial · Chile' : 'Official portal · Chile',
     heroTitle: lang === 'es' ? 'TV y Radio en vivo, sin rodeos.' : 'Live TV and Radio, no friction.',
@@ -111,7 +111,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <span className="live-pulse" aria-hidden="true" />
             <span>{t.liveBadge}</span>
           </div>
-          <p className="hero-stage__brand">{t.brand}</p>
+          <p className="hero-stage__brand">
+            Deibis <span className="wordmark__last">Romero</span>
+          </p>
+          <p className="hero-stage__role">Locutor y Presentador · El Radar TV</p>
           <p className="hero-stage__eyebrow">{t.heroEyebrow}</p>
           <h1>{t.heroTitle}</h1>
           <p className="hero-stage__lede">{t.heroBody}</p>

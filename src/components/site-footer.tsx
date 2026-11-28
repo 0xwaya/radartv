@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div className="shell site-footer__shell">
         <div className="site-footer__top">
           <div className="site-footer__brand">
-            <p className="site-footer__mark">El Radar TV</p>
+            <p className="site-footer__mark">Deibis <span className="wordmark__last">Romero</span></p>
             <p className="site-footer__desc">
               Portal oficial de Deibis Romero en Chile: TV y radio en vivo, perfil profesional y
               contacto directo. Sincronizado con deibisromero.com y elradartv.cl.
@@ -76,7 +76,7 @@ export function SiteFooter() {
 
         <div className="site-footer__bar">
           <p className="site-footer__legal">
-            © {year} El Radar TV · Deibis Romero. Todos los derechos reservados.
+            © {year} Deibis Romero · El Radar TV. Todos los derechos reservados.
           </p>
           <a
             className="wayalabs-sig"

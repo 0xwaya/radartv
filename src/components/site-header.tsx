@@ -42,8 +42,10 @@ export function SiteHeader() {
             </svg>
           </span>
           <span className="site-header__brand-text">
-            <strong>El Radar TV</strong>
-            <small>Portal Oficial</small>
+            <strong>
+              Deibis <span className="wordmark__last">Romero</span>
+            </strong>
+            <small>El Radar TV</small>
           </span>
         </Link>
         <Link
