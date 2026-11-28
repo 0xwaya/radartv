@@ -1996,3 +1996,77 @@ main {
   font-size: 0.8rem;
   color: var(--silver);
 }
+
+.slogan-ribbon-wrap {
+  margin-top: -1.4rem;
+  position: relative;
+  z-index: 3;
+}
+
+.slogan-ribbon {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
+  padding: 0.9rem 1.4rem 0.9rem 3.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background:
+    radial-gradient(40% 200% at 0% 50%, rgba(128, 255, 0, 0.16), rgba(128, 255, 0, 0) 70%),
+    rgba(14, 16, 14, 0.92);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.slogan-ribbon__mark {
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-38%);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(128, 255, 0, 0.45);
+  pointer-events: none;
+}
+
+.slogan-ribbon__text {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: clamp(1rem, 2.6vw, 1.45rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.slogan-ribbon__text em {
+  font-style: normal;
+  color: var(--accent);
+  text-shadow: 0 0 16px rgba(128, 255, 0, 0.35);
+}
+
+.slogan-ribbon__author {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+@media (max-width: 640px) {
+  .slogan-ribbon {
+    border-radius: 22px;
+    padding: 0.9rem 1rem 0.9rem 2.9rem;
+  }
+
+  .slogan-ribbon__mark {
+    left: 0.7rem;
+    font-size: 2.6rem;
+  }
+}
