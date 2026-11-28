@@ -204,9 +204,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                   <Image
                     alt=""
                     className="stream-tile__brand-mark"
-                    height={384}
-                    src="/images/dr-r.jpg"
-                    width={384}
+                    height={512}
+                    src="/images/radar-logo.png"
+                    width={512}
                   />
                 )}
               </a>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 
+import { RadarVector } from '@/components/radar-vector';
 import { InstagramCurated } from '@/components/instagram-curated';
 import { LiveTvPlayer, WatchLiveButton } from '@/components/player/live-tv-player';
 import { MinutoNewsPlayer, WatchMinutoButton } from '@/components/player/minuto-news-player';
@@ -8,7 +8,6 @@ import { PlayerLaunchButton } from '@/components/player/player-launch-button';
 import { SectionHeading } from '@/components/section-heading';
 import {
   clipTracks,
-  deibisProfile,
   liveTrack,
   radarProgramming,
   siteUrl,
@@ -44,14 +43,8 @@ export default function ElRadarTvPage() {
             <WatchMinutoButton />
           </div>
         </div>
-        <div className="hero__visual">
-          <Image
-            alt="Deibis Romero — El Radar TV"
-            height={900}
-            priority
-            src={deibisProfile.image}
-            width={900}
-          />
+        <div className="hero__visual hero__visual--radar">
+          <RadarVector className="hero__radar" />
         </div>
       </section>
 
