@@ -5,7 +5,6 @@ import { InstagramCurated } from '@/components/instagram-curated';
 import { LiveTvPlayer, WatchLiveButton } from '@/components/player/live-tv-player';
 import { MinutoNewsPlayer, WatchMinutoButton } from '@/components/player/minuto-news-player';
 import { PlayerLaunchButton } from '@/components/player/player-launch-button';
-import { RadarVector } from '@/components/radar-vector';
 import { SectionHeading } from '@/components/section-heading';
 import {
   brandSummary,
@@ -31,7 +30,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const langSuffix = lang === 'en' ? '?lang=en' : '';
 
   const t = {
-    brand: 'El Radar TV',
+    brand: 'Deibis Romero',
     liveBadge: lang === 'es' ? 'En vivo' : 'Live',
     heroEyebrow: lang === 'es' ? 'Portal oficial · Chile' : 'Official portal · Chile',
     heroTitle: lang === 'es' ? 'TV y Radio en vivo, sin rodeos.' : 'Live TV and Radio, no friction.',
@@ -93,7 +92,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     <>
       <section className="hero-stage">
         <div className="hero-stage__atmosphere" aria-hidden="true">
-          <RadarVector className="hero-stage__radar" />
           <div className="hero-stage__portrait">
             <Image
               alt=""
@@ -101,7 +99,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               fill
               priority
               sizes="(max-width: 980px) 100vw, 58vw"
-              src={deibisProfile.heroImage}
+              src={deibisProfile.image}
             />
           </div>
         </div>
@@ -111,7 +109,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <span className="live-pulse" aria-hidden="true" />
             <span>{t.liveBadge}</span>
           </div>
-          <p className="hero-stage__brand">{t.brand}</p>
+          <p className="hero-stage__brand">
+            Deibis <span className="wordmark__last">Romero</span>
+          </p>
+          <p className="hero-stage__role">Locutor y Presentador · El Radar TV</p>
           <p className="hero-stage__eyebrow">{t.heroEyebrow}</p>
           <h1>{t.heroTitle}</h1>
           <p className="hero-stage__lede">{t.heroBody}</p>
@@ -182,19 +183,32 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <article key={stream.id} className="stream-tile">
               <a
                 aria-label={`${t.openStream}: ${stream.title}`}
-                className="stream-tile__media"
+                className={`stream-tile__media${stream.thumbnail ? '' : ' stream-tile__media--brand'}`}
                 href={stream.url}
                 rel="noreferrer"
                 target="_blank"
               >
-                <Image
-                  alt={stream.title}
-                  className="stream-tile__image"
-                  height={270}
-                  src={stream.thumbnail}
-                  width={480}
-                />
-                <span className="stream-tile__shade" />
+                {stream.thumbnail ? (
+                  <>
+                    <Image
+                      alt={stream.title}
+                      className="stream-tile__image"
+                      height={720}
+                      sizes="(max-width: 900px) 100vw, 33vw"
+                      src={stream.thumbnail}
+                      width={1280}
+                    />
+                    <span className="stream-tile__shade" />
+                  </>
+                ) : (
+                  <Image
+                    alt=""
+                    className="stream-tile__brand-mark"
+                    height={512}
+                    src="/images/radar-logo.png"
+                    width={512}
+                  />
+                )}
               </a>
               <div className="stream-tile__meta">
                 <p className="kicker">YouTube</p>

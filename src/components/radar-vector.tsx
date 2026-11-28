@@ -8,14 +8,14 @@ export function RadarVector({ className }: RadarVectorProps) {
       <svg className="radar-vector" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="rgba(114,212,232,0.45)" />
-            <stop offset="48%" stopColor="rgba(114,212,232,0.08)" />
-            <stop offset="100%" stopColor="rgba(7,17,31,0)" />
+            <stop offset="0%" stopColor="rgba(128,255,0,0.32)" />
+            <stop offset="48%" stopColor="rgba(128,255,0,0.06)" />
+            <stop offset="100%" stopColor="rgba(0,0,0,0)" />
           </radialGradient>
           <linearGradient id="sweepCore" x1="0%" x2="100%" y1="0%" y2="100%">
-            <stop offset="0%" stopColor="rgba(114,212,232,0.9)" />
-            <stop offset="65%" stopColor="rgba(114,212,232,0.24)" />
-            <stop offset="100%" stopColor="rgba(114,212,232,0)" />
+            <stop offset="0%" stopColor="rgba(128,255,0,0.85)" />
+            <stop offset="65%" stopColor="rgba(128,255,0,0.22)" />
+            <stop offset="100%" stopColor="rgba(128,255,0,0)" />
           </linearGradient>
         </defs>
 

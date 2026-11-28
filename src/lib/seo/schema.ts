@@ -29,7 +29,7 @@ export function buildOrganizationSchema() {
     '@type': 'Organization',
     name: 'El Radar TV',
     url: `${siteUrl}/elradartv`,
-    logo: `${siteUrl}/images/logo.webp`,
+    logo: `${siteUrl}/images/dr-r.jpg`,
     sameAs,
   };
 }
