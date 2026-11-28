@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { usePlayer } from '@/components/player/player-provider';
 import { stationEmbedUrl, stationLivePoster } from '@/content/site';
-import { requestLiveTvPlay } from '@/lib/live-media-events';
+import { LIVE_TV_TOGGLE_EVENT, requestLiveTvPlay } from '@/lib/live-media-events';
 import { resolveStationSource } from '@/lib/station-source';
 
 type LiveTvPlayerProps = {
@@ -21,7 +21,7 @@ type PlayerStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
  * Click-to-play; stopTv() tears down HLS so the radio can take over cleanly.
  */
 export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
-  const { isTvActive, startTv, stopTv } = usePlayer();
+  const { isTvActive, startTv, stopTv, reportTvStatus } = usePlayer();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hlsRef = useRef<Hls | null>(null);
   const attachTokenRef = useRef(0);
@@ -85,14 +85,6 @@ export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
       return;
     }
 
-    const canPlayNative = video.canPlayType('application/vnd.apple.mpegurl');
-
-    if (canPlayNative) {
-      video.src = sourceUrl;
-      void video.play().catch(handlePlayRejected);
-      return;
-    }
-
     if (Hls.isSupported()) {
       const hls = new Hls({
         enableWorker: true,
@@ -128,6 +120,14 @@ export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
         );
         destroyHls();
       });
+      return;
+    }
+
+    // Native HLS is the fallback (iPhone Safari): newer Chrome also reports native support, but
+    // restarting a stopped stream through it fails on this server, so hls.js goes first.
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = sourceUrl;
+      void video.play().catch(handlePlayRejected);
       return;
     }
 
@@ -219,6 +219,21 @@ export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
   };
 
   const isPlaying = status === 'playing';
+
+  const toggleRef = useRef(togglePlayback);
+  useEffect(() => {
+    toggleRef.current = togglePlayback;
+  });
+
+  useEffect(() => {
+    reportTvStatus(isTvActive ? status : 'idle');
+  }, [isTvActive, reportTvStatus, status]);
+
+  useEffect(() => {
+    const onToggle = () => void toggleRef.current();
+    window.addEventListener(LIVE_TV_TOGGLE_EVENT, onToggle);
+    return () => window.removeEventListener(LIVE_TV_TOGGLE_EVENT, onToggle);
+  }, []);
 
   return (
     <div className={`live-tv ${className}`.trim()} id="tv-en-vivo">
