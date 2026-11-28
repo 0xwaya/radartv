@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 
 import { PlayerLaunchButton } from '@/components/player/player-launch-button';
+import { SloganQuote } from '@/components/slogan-quote';
 import { SectionHeading } from '@/components/section-heading';
 import {
   appLinks,
@@ -78,6 +79,8 @@ export default function DeibisRomeroPage() {
           <PlayerLaunchButton track={liveTrack} />
         </div>
       </section>
+
+      <SloganQuote />
 
       <section className="shell content-block">
         <SectionHeading
