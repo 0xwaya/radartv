@@ -1,10 +1,11 @@
 "use client";
 
 import { Menu, X } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+
+import { BrandLockup } from './brand-lockup';
 
 function withLang(href: string, lang: 'es' | 'en') {
   return lang === 'en' ? `${href}?lang=en` : href;
@@ -37,14 +38,7 @@ export function SiteHeader() {
           className="site-header__brand"
           href={withLang('/', currentLang)}
         >
-          <Image
-            alt="Deibis Romero"
-            className="site-header__logo"
-            height={42}
-            priority
-            src="/images/logo.webp"
-            width={240}
-          />
+          <BrandLockup />
           <span className="site-header__channel">
             <svg aria-hidden="true" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
               <circle cx="24" cy="24" r="21" className="brand-mark__ring" />

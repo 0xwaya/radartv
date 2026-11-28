@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 
+import { BrandIntro } from '@/components/brand-intro';
 import { GlobalPlayer } from '@/components/player/global-player';
 import { PlayerProvider } from '@/components/player/player-provider';
 import { SiteFooter } from '@/components/site-footer';
@@ -55,8 +56,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className={titillium.variable} lang="es">
+    <html className={titillium.variable} lang="es" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('dr-intro-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-skip')}catch(e){}",
+          }}
+        />
+      </head>
       <body>
+        <noscript>
+          <style>{'.brand-intro{display:none!important}'}</style>
+        </noscript>
+        <BrandIntro />
         <PlayerProvider>
           <div className="page-frame">
             <SiteHeader />

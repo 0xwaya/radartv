@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { BrandLockup } from '@/components/brand-lockup';
 import { appLinks, deibisProfile, officialSites, socialLinks, whatsappLink } from '@/content/site';
 import { externalAnchorProps, instagramBridgePath } from '@/lib/external-href';
 
@@ -12,13 +13,7 @@ export function SiteFooter() {
       <div className="shell site-footer__shell">
         <div className="site-footer__top">
           <div className="site-footer__brand">
-            <Image
-              alt="Deibis Romero"
-              className="site-footer__logo"
-              height={42}
-              src="/images/logo.webp"
-              width={240}
-            />
+            <BrandLockup className="brand-lockup--footer" />
             <p className="site-footer__desc">
               Portal oficial de Deibis Romero en Chile: TV y radio en vivo, perfil profesional y
               contacto directo. Sincronizado con deibisromero.com y elradartv.cl.
