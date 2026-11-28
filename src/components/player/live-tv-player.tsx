@@ -1,12 +1,12 @@
 'use client';
 
 import Hls from 'hls.js';
-import { AlertCircle, ExternalLink, Pause, Play, RefreshCw } from 'lucide-react';
+import { AlertCircle, ExternalLink, Maximize, Minimize, Pause, Play, RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { usePlayer } from '@/components/player/player-provider';
 import { stationEmbedUrl, stationLivePoster } from '@/content/site';
-import { requestLiveTvPlay } from '@/lib/live-media-events';
+import { LIVE_TV_TOGGLE_EVENT, requestLiveTvPlay } from '@/lib/live-media-events';
 import { resolveStationSource } from '@/lib/station-source';
 
 type LiveTvPlayerProps = {
@@ -21,8 +21,12 @@ type PlayerStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
  * Click-to-play; stopTv() tears down HLS so the radio can take over cleanly.
  */
 export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
-  const { isTvActive, startTv, stopTv } = usePlayer();
+  const { isTvActive, startTv, stopTv, reportTvStatus } = usePlayer();
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [controlsHidden, setControlsHidden] = useState(false);
   const hlsRef = useRef<Hls | null>(null);
   const attachTokenRef = useRef(0);
   const sourceRef = useRef<string | null>(null);
@@ -85,14 +89,6 @@ export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
       return;
     }
 
-    const canPlayNative = video.canPlayType('application/vnd.apple.mpegurl');
-
-    if (canPlayNative) {
-      video.src = sourceUrl;
-      void video.play().catch(handlePlayRejected);
-      return;
-    }
-
     if (Hls.isSupported()) {
       const hls = new Hls({
         enableWorker: true,
@@ -128,6 +124,14 @@ export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
         );
         destroyHls();
       });
+      return;
+    }
+
+    // Native HLS is the fallback (iPhone Safari): newer Chrome also reports native support, but
+    // restarting a stopped stream through it fails on this server, so hls.js goes first.
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = sourceUrl;
+      void video.play().catch(handlePlayRejected);
       return;
     }
 
@@ -220,9 +224,89 @@ export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
 
   const isPlaying = status === 'playing';
 
+  const revealControls = useCallback(() => {
+    setControlsHidden(false);
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+    if (document.fullscreenElement === frameRef.current && status === 'playing') {
+      hideTimerRef.current = setTimeout(() => setControlsHidden(true), 3000);
+    }
+  }, [status]);
+
+  useEffect(() => {
+    const onChange = () => {
+      const active = document.fullscreenElement === frameRef.current;
+      setIsFullscreen(active);
+      if (!active) {
+        setControlsHidden(false);
+      }
+    };
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
+  useEffect(() => {
+    revealControls();
+    return () => {
+      if (hideTimerRef.current) {
+        clearTimeout(hideTimerRef.current);
+      }
+    };
+  }, [isFullscreen, revealControls]);
+
+  const toggleFullscreen = async () => {
+    const frame = frameRef.current;
+    const video = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+    if (!frame || !video) {
+      return;
+    }
+
+    if (document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => undefined);
+      return;
+    }
+
+    if (frame.requestFullscreen) {
+      await frame.requestFullscreen().catch(() => undefined);
+      return;
+    }
+
+    // iPhone Safari only allows fullscreen on the video element itself.
+    video.webkitEnterFullscreen?.();
+  };
+
+  const toggleRef = useRef(togglePlayback);
+  useEffect(() => {
+    toggleRef.current = togglePlayback;
+  });
+
+  useEffect(() => {
+    reportTvStatus(isTvActive ? status : 'idle');
+  }, [isTvActive, reportTvStatus, status]);
+
+  useEffect(() => stopTv, [stopTv]);
+
+  useEffect(() => {
+    const onToggle = () => void toggleRef.current();
+    window.addEventListener(LIVE_TV_TOGGLE_EVENT, onToggle);
+    return () => window.removeEventListener(LIVE_TV_TOGGLE_EVENT, onToggle);
+  }, []);
+
   return (
     <div className={`live-tv ${className}`.trim()} id="tv-en-vivo">
-      <div className={`live-tv__frame${isPlaying ? ' live-tv__frame--playing' : ''}`}>
+      <div
+        className={`live-tv__frame${isPlaying ? ' live-tv__frame--playing' : ''}${controlsHidden ? ' live-tv__frame--idle' : ''}`}
+        onDoubleClick={(event) => {
+          if (isTvActive && !(event.target as HTMLElement).closest('button, a')) {
+            void toggleFullscreen();
+          }
+        }}
+        onPointerMove={revealControls}
+        onPointerDown={revealControls}
+        ref={frameRef}
+      >
         <video
           ref={videoRef}
           className="live-tv__video"
@@ -267,6 +351,17 @@ export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
                 Abrir fuente
               </a>
             )}
+            {isTvActive ? (
+              <button
+                aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+                className="live-tv__fullscreen"
+                onClick={() => void toggleFullscreen()}
+                title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+                type="button"
+              >
+                {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
+              </button>
+            ) : null}
           </div>
         </div>
         {status === 'loading' ? <div className="live-tv__loading">Conectando señal…</div> : null}

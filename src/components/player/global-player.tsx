@@ -7,27 +7,31 @@ import { usePlayer } from "@/components/player/player-provider";
 
 export function GlobalPlayer() {
   const {
+    activeMedium,
     currentTrack,
-    isPlaying,
-    isLoading,
-    isTvActive,
-    togglePlayback,
-    stop,
-    stopTv,
-    setVolume,
-    volume,
     errorMessage,
+    isLoading,
+    isPlaying,
+    setVolume,
+    stopAll,
+    togglePlayback,
+    tvStatus,
+    volume,
   } = usePlayer();
 
   const { lang } = useLang();
   const es = lang === "es";
 
-  const busy = isPlaying || isLoading || isTvActive;
+  const onTv = activeMedium === "tv";
+  const tvConnecting = onTv && (tvStatus === "loading" || tvStatus === "idle");
+  const connecting = onTv ? tvConnecting : isLoading;
+  const playing = onTv ? tvStatus === "playing" : isPlaying;
+  const busy = onTv || isPlaying || isLoading;
 
-  const title = isTvActive
+  const title = onTv
     ? es
-      ? "Señal de la estación activa"
-      : "Station signal is playing"
+      ? "TV en vivo"
+      : "Live TV"
     : isLoading
       ? es
         ? "Conectando radio en vivo…"
@@ -37,14 +41,28 @@ export function GlobalPlayer() {
 
   const subtitle =
     errorMessage ??
-    (isTvActive
+    (onTv
       ? es
-        ? "Radio detenida. Usa Escuchar En Vivo para volver a la radio."
-        : "Radio is stopped. Use Listen Live to return to the radio."
+        ? "La radio está detenida. Escuchar En Vivo vuelve a la radio."
+        : "Radio is stopped. Listen Live returns to the radio."
       : (currentTrack?.subtitle ??
-        (es
-          ? "Radio y TV en vivo, una a la vez."
-          : "Live radio and TV, one at a time.")));
+        (es ? "Radio y TV en vivo, una a la vez." : "Live radio and TV, one at a time.")));
+
+  const buttonLabel = connecting
+    ? es
+      ? "Conectando…"
+      : "Connecting…"
+    : playing
+      ? es
+        ? "Pausar"
+        : "Pause"
+      : onTv && tvStatus === "error"
+        ? es
+          ? "Reintentar"
+          : "Retry"
+        : es
+          ? "Reproducir"
+          : "Play";
 
   return (
     <div className={`global-player${busy ? " global-player--active" : ""}`}>
@@ -66,29 +84,16 @@ export function GlobalPlayer() {
         <div className="global-player__controls">
           <button
             className="player-button"
-            disabled={isLoading}
+            disabled={connecting}
             onClick={() => void togglePlayback()}
             type="button"
           >
-            {isPlaying ? <Pause size={16} /> : <Play size={16} />}
-            {isLoading
-              ? es
-                ? "Conectando…"
-                : "Connecting…"
-              : isPlaying
-                ? es
-                  ? "Pausar"
-                  : "Pause"
-                : es
-                  ? "Reproducir"
-                  : "Play"}
+            {playing ? <Pause size={16} /> : <Play size={16} />}
+            {buttonLabel}
           </button>
           <button
             className="player-button player-button--quiet"
-            onClick={() => {
-              stop();
-              stopTv();
-            }}
+            onClick={stopAll}
             type="button"
           >
             {es ? "Detener" : "Stop"}

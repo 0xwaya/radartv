@@ -11,10 +11,19 @@ import {
 } from 'react';
 
 import { deibisProfile, liveTrack, type Track } from '@/content/site';
-import { LIVE_TV_PLAY_EVENT } from '@/lib/live-media-events';
+import { LIVE_TV_PLAY_EVENT, LIVE_TV_TOGGLE_EVENT } from '@/lib/live-media-events';
 
-/** Exactly one live medium may own audio/video at a time. */
+/**
+ * Playback rules (radio and station TV share one set of controls):
+ *  1. One owner at a time: 'radio', 'tv' or 'none'.
+ *  2. Starting a medium releases the other one in the same step, and any request still in flight
+ *     for the released medium is cancelled so it cannot restart itself.
+ *  3. The shared Play/Pause and Stop buttons act on the owner. With no owner, Play starts the radio.
+ *  4. Pausing keeps ownership. Only Stop, or starting the other medium, releases it.
+ */
 export type ActiveMedium = 'none' | 'radio' | 'tv';
+
+export type TvStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
 
 type PlayerContextValue = {
   currentTrack: Track | null;
@@ -22,12 +31,15 @@ type PlayerContextValue = {
   isLoading: boolean;
   isTvActive: boolean;
   activeMedium: ActiveMedium;
+  tvStatus: TvStatus;
   volume: number;
   errorMessage: string | null;
   playTrack: (track: Track) => Promise<void>;
   togglePlayback: () => Promise<void>;
   startTv: () => void;
   stopTv: () => void;
+  reportTvStatus: (status: TvStatus) => void;
+  stopAll: () => void;
   setVolume: (volume: number) => void;
   stop: () => void;
   clearError: () => void;
@@ -80,17 +92,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [volume, setVolumeState] = useState(0.72);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const activeMedium: ActiveMedium = isTvActive
-    ? 'tv'
-    : isPlaying || isLoading
-      ? 'radio'
-      : 'none';
+  const [activeMedium, setActiveMedium] = useState<ActiveMedium>('none');
+  const [tvStatus, setTvStatus] = useState<TvStatus>('idle');
+  const radioRequestRef = useRef(0);
 
   const stopTv = useCallback(() => {
     setIsTvActive(false);
+    setTvStatus('idle');
+    setActiveMedium((medium) => (medium === 'tv' ? 'none' : medium));
   }, []);
 
   const stopRadio = useCallback(() => {
+    radioRequestRef.current += 1;
+    setActiveMedium((medium) => (medium === 'radio' ? 'none' : medium));
     const audio = audioRef.current;
     if (!audio) {
       setIsPlaying(false);
@@ -105,6 +119,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const startTv = useCallback(() => {
     stopRadio();
     setIsTvActive(true);
+    setActiveMedium('tv');
     document.getElementById('tv-en-vivo')?.scrollIntoView({
       behavior: 'smooth',
       block: 'center',
@@ -144,6 +159,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       setIsLoading(false);
     };
     const handleError = () => {
+      if (!audio.getAttribute('src')) {
+        return;
+      }
       setIsPlaying(false);
       setIsLoading(false);
       setErrorMessage('No se pudo reproducir la señal. Inténtalo de nuevo en unos segundos.');
@@ -189,8 +207,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      // Exclusive: radio kills station TV so nothing overlaps.
       stopTv();
+      setActiveMedium('radio');
+      const requestId = ++radioRequestRef.current;
 
       const audio = ensureAudioElement(audioRef);
       setCurrentTrack(track);
@@ -211,11 +230,17 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
         await audio.play();
       } catch {
+        if (requestId !== radioRequestRef.current) {
+          return;
+        }
         try {
           audio.src = track.url;
           audio.load();
           await audio.play();
         } catch {
+          if (requestId !== radioRequestRef.current) {
+            return;
+          }
           setIsPlaying(false);
           setIsLoading(false);
           setErrorMessage(
@@ -228,6 +253,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   );
 
   const togglePlayback = useCallback(async () => {
+    if (activeMedium === 'tv') {
+      window.dispatchEvent(new CustomEvent(LIVE_TV_TOGGLE_EVENT));
+      return;
+    }
+
     const audio = ensureAudioElement(audioRef);
 
     if (!currentTrack || !audio.getAttribute('src')) {
@@ -236,12 +266,16 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     }
 
     if (audio.paused) {
+      const requestId = ++radioRequestRef.current;
       try {
-        stopTv();
+        setActiveMedium('radio');
         setErrorMessage(null);
         setIsLoading(true);
         await audio.play();
       } catch {
+        if (requestId !== radioRequestRef.current) {
+          return;
+        }
         setIsPlaying(false);
         setIsLoading(false);
         setErrorMessage('No se pudo reanudar la señal en vivo.');
@@ -250,7 +284,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     }
 
     audio.pause();
-  }, [currentTrack, playTrack, stopTv]);
+  }, [activeMedium, currentTrack, playTrack]);
 
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) {
@@ -285,6 +319,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     stopRadio();
   };
 
+  const stopAll = () => {
+    stopRadio();
+    stopTv();
+  };
+
   const clearError = () => setErrorMessage(null);
 
   const value: PlayerContextValue = {
@@ -293,12 +332,15 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     isLoading,
     isTvActive,
     activeMedium,
+    tvStatus,
     volume,
     errorMessage,
     playTrack,
     togglePlayback,
     startTv,
     stopTv,
+    reportTvStatus: setTvStatus,
+    stopAll,
     setVolume,
     stop,
     clearError,

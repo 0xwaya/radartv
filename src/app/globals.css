@@ -65,7 +65,7 @@ input {
 }
 
 main {
-  padding-bottom: 8rem;
+  padding-bottom: 0;
 }
 
 .page-frame {
@@ -894,7 +894,7 @@ main {
 }
 
 .content-block--finale {
-  padding-bottom: 3rem;
+  padding-bottom: 1rem;
 }
 
 .live-tv {
@@ -1148,7 +1148,7 @@ main {
     #000000;
   border-top: 1px solid var(--line);
   padding: 3.2rem 0 8.8rem;
-  margin-top: 3.5rem;
+  margin-top: 1.5rem;
   position: relative;
   z-index: 10;
 }
@@ -2085,4 +2085,53 @@ main {
 .stream-tile__meta h3 a:hover,
 .stream-tile__meta h3 a:focus-visible {
   color: var(--accent);
+}
+
+.live-tv__fullscreen {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.live-tv__fullscreen:hover,
+.live-tv__fullscreen:focus-visible {
+  border-color: rgba(128, 255, 0, 0.5);
+  color: var(--accent);
+}
+
+.live-tv__frame:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.live-tv__frame:fullscreen .live-tv__video {
+  object-fit: contain;
+}
+
+.live-tv__frame:fullscreen .live-tv__overlay {
+  padding: 1.25rem 1.5rem;
+  transition: opacity 0.3s ease;
+}
+
+.live-tv__frame--idle {
+  cursor: none;
+}
+
+.live-tv__frame--idle .live-tv__overlay {
+  opacity: 0;
+}
+
+.live-tv__frame--idle .live-tv__controls {
+  pointer-events: none;
 }
