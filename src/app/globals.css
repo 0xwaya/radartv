@@ -269,19 +269,6 @@ main {
   pointer-events: none;
 }
 
-.hero-stage__radar {
-  position: absolute;
-  z-index: 2;
-  right: -8%;
-  top: 42%;
-  width: min(68vw, 720px);
-  transform: translateY(-50%);
-  opacity: 0.55;
-  filter: drop-shadow(0 0 40px rgba(128, 255, 0, 0.18));
-  /* Sit above the portrait so the sweep stays readable on desktop. */
-  mix-blend-mode: screen;
-}
-
 .hero-stage__portrait {
   position: absolute;
   z-index: 1;
@@ -299,8 +286,7 @@ main {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.72) 28%, rgba(0, 0, 0, 0.18) 58%, transparent 78%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 28%, rgba(0, 0, 0, 0.78) 100%);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.25) 14%, transparent 32%);
 }
 
 .hero-stage__content {
@@ -493,22 +479,6 @@ main {
   filter: saturate(1.05) contrast(1.04);
 }
 
-.hero__visual--stack {
-  position: relative;
-}
-
-.hero__visual--stack .hero__radar {
-  position: absolute;
-  inset: auto -8% -8% auto;
-  width: 58%;
-  z-index: 1;
-  opacity: 0.72;
-  pointer-events: none;
-  border: 0;
-  background: transparent;
-  padding: 0;
-}
-
 .hero__content,
 .hero__visual {
   min-height: 100%;
@@ -662,111 +632,6 @@ main {
   border-radius: calc(var(--radius) - 8px);
   border: 1px solid rgba(255, 255, 255, 0.06);
   aspect-ratio: 1 / 1;
-}
-
-.hero__radar {
-  border: 1px solid rgba(128, 255, 0, 0.14);
-  border-radius: calc(var(--radius) - 8px);
-  padding: 0.75rem;
-  background: linear-gradient(
-    180deg,
-    rgba(128, 255, 0, 0.06),
-    rgba(0, 0, 0, 0)
-  );
-}
-
-.hero__radar--media {
-  background: linear-gradient(
-    180deg,
-    rgba(128, 255, 0, 0.08),
-    rgba(0, 0, 0, 0)
-  );
-}
-
-.radar-vector {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 0 22px rgba(128, 255, 0, 0.24));
-}
-
-.radar-vector__ring {
-  fill: none;
-  stroke: rgba(128, 255, 0, 0.28);
-  stroke-width: 1.2;
-}
-
-.radar-vector__ring--outer {
-  stroke: rgba(128, 255, 0, 0.34);
-}
-
-.radar-vector__axis {
-  stroke: rgba(184, 191, 208, 0.24);
-  stroke-width: 1;
-}
-
-.radar-vector__sweep-wrap {
-  transform-origin: 260px 260px;
-  animation: radarSpin 7.5s linear infinite;
-}
-
-.radar-vector__sweep {
-  fill: url(#sweepCore);
-}
-
-.radar-vector__beam {
-  stroke: rgba(128, 255, 0, 0.68);
-  stroke-width: 1.5;
-}
-
-.radar-vector__blip {
-  fill: rgba(128, 255, 0, 0.9);
-  transform-origin: center;
-}
-
-.radar-vector__blip--1 {
-  animation: radarBlink 2.8s ease-in-out infinite;
-}
-
-.radar-vector__blip--2 {
-  animation: radarBlink 3.7s ease-in-out infinite 0.4s;
-}
-
-.radar-vector__blip--3 {
-  animation: radarBlink 2.3s ease-in-out infinite 0.7s;
-}
-
-.radar-vector__blip--4 {
-  animation: radarBlink 4.1s ease-in-out infinite 1s;
-}
-
-.radar-vector__center {
-  fill: rgba(128, 255, 0, 0.95);
-  stroke: rgba(255, 255, 255, 0.28);
-  stroke-width: 1.2;
-}
-
-@keyframes radarSpin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes radarBlink {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(0.8);
-  }
-
-  45% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
 }
 
 .section-grid,
@@ -1662,27 +1527,23 @@ main {
 
   .hero-stage {
     min-height: auto;
-    padding: 3.2rem 0 2.2rem;
-    align-items: end;
+    display: block;
+    padding: 0 0 2.2rem;
+  }
+
+  .hero-stage__atmosphere {
+    position: relative;
+    inset: auto;
+    height: clamp(260px, 72vw, 420px);
+    margin-bottom: 1.4rem;
   }
 
   .hero-stage__portrait {
     inset: 0;
-    opacity: 0.38;
   }
 
   .hero-stage__portrait::after {
-    background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.88) 72%, #000000 100%),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 70%);
-  }
-
-  .hero-stage__radar {
-    right: -20%;
-    top: 18%;
-    width: min(110vw, 520px);
-    transform: none;
-    opacity: 0.35;
+    background: linear-gradient(180deg, transparent 70%, #000000 100%);
   }
 
   .hero-stage__content {
@@ -1856,11 +1717,6 @@ main {
 
   .reveal,
   .live-pulse,
-  .radar-vector__sweep-wrap,
-  .radar-vector__blip--1,
-  .radar-vector__blip--2,
-  .radar-vector__blip--3,
-  .radar-vector__blip--4,
   .stream-tile__image,
   .ig-tile__image,
   .button,

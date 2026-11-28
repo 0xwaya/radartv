@@ -5,7 +5,6 @@ import { InstagramCurated } from '@/components/instagram-curated';
 import { LiveTvPlayer, WatchLiveButton } from '@/components/player/live-tv-player';
 import { MinutoNewsPlayer, WatchMinutoButton } from '@/components/player/minuto-news-player';
 import { PlayerLaunchButton } from '@/components/player/player-launch-button';
-import { RadarVector } from '@/components/radar-vector';
 import { SectionHeading } from '@/components/section-heading';
 import {
   brandSummary,
@@ -93,7 +92,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     <>
       <section className="hero-stage">
         <div className="hero-stage__atmosphere" aria-hidden="true">
-          <RadarVector className="hero-stage__radar" />
           <div className="hero-stage__portrait">
             <Image
               alt=""
