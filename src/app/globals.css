@@ -124,6 +124,38 @@ main {
   fill: var(--accent);
 }
 
+.site-header__logo {
+  display: block;
+  width: auto;
+  height: 42px;
+}
+
+.site-header__channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+}
+
+.site-header__channel svg {
+  width: 26px;
+  height: 26px;
+}
+
+.site-footer__logo {
+  display: block;
+  width: auto;
+  height: 42px;
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .site-header__channel {
+    display: none;
+  }
+}
+
 .site-header__brand-text {
   display: inline-flex;
   flex-direction: column;

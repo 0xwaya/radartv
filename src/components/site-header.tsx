@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -31,20 +32,27 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell site-header__inner">
-        <Link className="site-header__brand" href={withLang('/', currentLang)}>
-          <span className="site-header__brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <Link
+          aria-label="Deibis Romero, El Radar TV"
+          className="site-header__brand"
+          href={withLang('/', currentLang)}
+        >
+          <Image
+            alt="Deibis Romero"
+            className="site-header__logo"
+            height={42}
+            priority
+            src="/images/logo.webp"
+            width={240}
+          />
+          <span className="site-header__channel">
+            <svg aria-hidden="true" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
               <circle cx="24" cy="24" r="21" className="brand-mark__ring" />
               <circle cx="24" cy="24" r="13" className="brand-mark__ring" />
               <path className="brand-mark__sweep" d="M24 24 L24 4 A20 20 0 0 1 41 14 Z" />
               <circle cx="31" cy="17" r="2" className="brand-mark__blip" />
               <circle cx="24" cy="24" r="2.4" className="brand-mark__blip" />
             </svg>
-          </span>
-          <span className="site-header__brand-text">
-            <strong>
-              Deibis <span className="wordmark__last">Romero</span>
-            </strong>
             <small>El Radar TV</small>
           </span>
         </Link>

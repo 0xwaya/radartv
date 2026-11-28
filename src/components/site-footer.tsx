@@ -12,7 +12,13 @@ export function SiteFooter() {
       <div className="shell site-footer__shell">
         <div className="site-footer__top">
           <div className="site-footer__brand">
-            <p className="site-footer__mark">Deibis <span className="wordmark__last">Romero</span></p>
+            <Image
+              alt="Deibis Romero"
+              className="site-footer__logo"
+              height={42}
+              src="/images/logo.webp"
+              width={240}
+            />
             <p className="site-footer__desc">
               Portal oficial de Deibis Romero en Chile: TV y radio en vivo, perfil profesional y
               contacto directo. Sincronizado con deibisromero.com y elradartv.cl.
