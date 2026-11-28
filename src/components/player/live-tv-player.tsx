@@ -29,6 +29,8 @@ export function LiveTvPlayer({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hlsRef = useRef<Hls | null>(null);
   const attachTokenRef = useRef(0);
+  const sourceRef = useRef<string | null>(null);
+  const networkRetriesRef = useRef(0);
   const [status, setStatus] = useState<PlayerStatus>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
@@ -52,6 +54,22 @@ export function LiveTvPlayer({
     setErrorMessage(null);
   }, [destroyHls]);
 
+  const handlePlayRejected = useCallback((error: unknown) => {
+    if (error instanceof DOMException && error.name === 'NotAllowedError') {
+      setStatus('paused');
+      setErrorMessage(null);
+      return;
+    }
+    setStatus('error');
+    setErrorMessage('No se pudo iniciar la señal de la estación.');
+  }, []);
+
+  useEffect(() => {
+    void resolveStationSource().then((url) => {
+      sourceRef.current = url;
+    });
+  }, []);
+
   const attachStream = useCallback(async () => {
     const video = videoRef.current;
     if (!video) {
@@ -65,7 +83,8 @@ export function LiveTvPlayer({
     setErrorMessage(null);
 
     const token = ++attachTokenRef.current;
-    const sourceUrl = await resolveStationSource();
+    const sourceUrl = sourceRef.current ?? (await resolveStationSource());
+    sourceRef.current = sourceUrl;
     if (token !== attachTokenRef.current || !videoRef.current) {
       return;
     }
@@ -74,10 +93,7 @@ export function LiveTvPlayer({
 
     if (canPlayNative) {
       video.src = sourceUrl;
-      void video.play().catch(() => {
-        setStatus('error');
-        setErrorMessage('No se pudo iniciar la señal de la estación.');
-      });
+      void video.play().catch(handlePlayRejected);
       return;
     }
 
@@ -91,17 +107,16 @@ export function LiveTvPlayer({
       hls.loadSource(sourceUrl);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        void video.play().catch(() => {
-          setStatus('error');
-          setErrorMessage('No se pudo iniciar la señal de la estación.');
-        });
+        networkRetriesRef.current = 0;
+        void video.play().catch(handlePlayRejected);
       });
       hls.on(Hls.Events.ERROR, (_event, data) => {
         if (!data.fatal) {
           return;
         }
 
-        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR && networkRetriesRef.current < 3) {
+          networkRetriesRef.current += 1;
           hls.startLoad();
           return;
         }
@@ -122,7 +137,7 @@ export function LiveTvPlayer({
 
     setStatus('error');
     setErrorMessage('Este navegador no soporta reproducción HLS integrada.');
-  }, [destroyHls, reloadToken]);
+  }, [destroyHls, handlePlayRejected, reloadToken]);
 
   useEffect(() => {
     if (!isTvActive) {
