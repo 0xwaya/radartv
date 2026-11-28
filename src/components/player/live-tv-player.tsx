@@ -5,8 +5,9 @@ import { AlertCircle, ExternalLink, Pause, Play, RefreshCw } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { usePlayer } from '@/components/player/player-provider';
-import { stationLiveHlsUrl, stationLivePoster } from '@/content/site';
+import { stationEmbedUrl, stationLivePoster } from '@/content/site';
 import { requestLiveTvPlay } from '@/lib/live-media-events';
+import { resolveStationSource } from '@/lib/station-source';
 
 type LiveTvPlayerProps = {
   title?: string;
@@ -16,8 +17,8 @@ type LiveTvPlayerProps = {
 type PlayerStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
 
 /**
- * Station live TV — ipstream HLS (the feed that worked before tvstream).
- * Not Minuto en la Noticia (that is the separate tvstream embed).
+ * Station live TV — the tvstream.cl feed Deibis runs on elradartv.cl, played through hls.js.
+ * The source comes from the tvstream player's own JSON, so it follows his panel settings.
  * Click-to-play; stopTv() tears down HLS so radio/Minuto can take over cleanly.
  */
 export function LiveTvPlayer({
@@ -27,6 +28,7 @@ export function LiveTvPlayer({
   const { isTvActive, startTv, stopTv } = usePlayer();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hlsRef = useRef<Hls | null>(null);
+  const attachTokenRef = useRef(0);
   const [status, setStatus] = useState<PlayerStatus>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
@@ -50,7 +52,7 @@ export function LiveTvPlayer({
     setErrorMessage(null);
   }, [destroyHls]);
 
-  const attachStream = useCallback(() => {
+  const attachStream = useCallback(async () => {
     const video = videoRef.current;
     if (!video) {
       return;
@@ -62,10 +64,16 @@ export function LiveTvPlayer({
     setStatus('loading');
     setErrorMessage(null);
 
+    const token = ++attachTokenRef.current;
+    const sourceUrl = await resolveStationSource();
+    if (token !== attachTokenRef.current || !videoRef.current) {
+      return;
+    }
+
     const canPlayNative = video.canPlayType('application/vnd.apple.mpegurl');
 
     if (canPlayNative) {
-      video.src = stationLiveHlsUrl;
+      video.src = sourceUrl;
       void video.play().catch(() => {
         setStatus('error');
         setErrorMessage('No se pudo iniciar la señal de la estación.');
@@ -80,7 +88,7 @@ export function LiveTvPlayer({
         backBufferLength: 30,
       });
       hlsRef.current = hls;
-      hls.loadSource(stationLiveHlsUrl);
+      hls.loadSource(sourceUrl);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         void video.play().catch(() => {
@@ -122,8 +130,9 @@ export function LiveTvPlayer({
       return;
     }
 
-    attachStream();
+    void attachStream();
     return () => {
+      attachTokenRef.current += 1;
       destroyHls();
     };
   }, [attachStream, destroyHls, hardStopVideo, isTvActive]);
@@ -239,7 +248,7 @@ export function LiveTvPlayer({
             ) : (
               <a
                 className="live-tv__external"
-                href={stationLiveHlsUrl}
+                href={stationEmbedUrl}
                 rel="noreferrer"
                 target="_blank"
               >
@@ -266,8 +275,7 @@ export function LiveTvPlayer({
           </p>
         ) : (
           <p>
-            Señal de video de la estación (HLS ipstream). Distinta de la radio y de Minuto en la
-            Noticia.
+            Señal oficial de El Radar TV, la misma que se ve en elradartv.cl. Distinta de la radio.
           </p>
         )}
       </div>

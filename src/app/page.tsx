@@ -153,8 +153,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           }
           description={
             lang === 'es'
-              ? 'HLS de la estación (ipstream) — la señal que ya funcionaba en el portal. No es Minuto ni la radio.'
-              : 'Station HLS (ipstream) — the feed that already worked here. Not Minuto, not radio.'
+              ? 'La señal oficial de El Radar TV (tvstream.cl), la misma que se ve en elradartv.cl. No es la radio.'
+              : 'The official El Radar TV signal (tvstream.cl), the same one shown on elradartv.cl. Not the radio.'
           }
         />
         <LiveTvPlayer />
