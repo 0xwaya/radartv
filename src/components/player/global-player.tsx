@@ -11,11 +11,9 @@ export function GlobalPlayer() {
     isPlaying,
     isLoading,
     isTvActive,
-    isMinutoActive,
     togglePlayback,
     stop,
     stopTv,
-    stopMinuto,
     setVolume,
     volume,
     errorMessage,
@@ -24,37 +22,29 @@ export function GlobalPlayer() {
   const { lang } = useLang();
   const es = lang === "es";
 
-  const busy = isPlaying || isLoading || isTvActive || isMinutoActive;
+  const busy = isPlaying || isLoading || isTvActive;
 
-  const title = isMinutoActive
+  const title = isTvActive
     ? es
-      ? "Minuto en la Noticia activo"
-      : "Minuto en la Noticia is playing"
-    : isTvActive
+      ? "Señal de la estación activa"
+      : "Station signal is playing"
+    : isLoading
       ? es
-        ? "Señal de la estación activa"
-        : "Station signal is playing"
-      : isLoading
-        ? es
-          ? "Conectando radio en vivo…"
-          : "Connecting live radio…"
-        : (currentTrack?.title ??
-          (es ? "Listo para reproducir en vivo" : "Ready to play live"));
+        ? "Conectando radio en vivo…"
+        : "Connecting live radio…"
+      : (currentTrack?.title ??
+        (es ? "Listo para reproducir en vivo" : "Ready to play live"));
 
   const subtitle =
     errorMessage ??
-    (isMinutoActive
+    (isTvActive
       ? es
-        ? "Radio y TV de estación detenidas. Usa Escuchar En Vivo o Ver TV En Vivo para cambiar."
-        : "Radio and station TV are stopped. Use Listen Live or Watch TV Live to switch."
-      : isTvActive
-        ? es
-          ? "Radio y Minuto detenidos. Usa Escuchar En Vivo para volver a la radio."
-          : "Radio and Minuto are stopped. Use Listen Live to return to the radio."
-        : (currentTrack?.subtitle ??
-          (es
-            ? "Radio, señal de estación y Minuto son señales distintas — una a la vez."
-            : "Radio, station signal and Minuto are separate signals — one at a time.")));
+        ? "Radio detenida. Usa Escuchar En Vivo para volver a la radio."
+        : "Radio is stopped. Use Listen Live to return to the radio."
+      : (currentTrack?.subtitle ??
+        (es
+          ? "Radio y TV en vivo, una a la vez."
+          : "Live radio and TV, one at a time.")));
 
   return (
     <div className={`global-player${busy ? " global-player--active" : ""}`}>
@@ -98,7 +88,6 @@ export function GlobalPlayer() {
             onClick={() => {
               stop();
               stopTv();
-              stopMinuto();
             }}
             type="button"
           >

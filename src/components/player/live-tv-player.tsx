@@ -10,7 +10,6 @@ import { requestLiveTvPlay } from '@/lib/live-media-events';
 import { resolveStationSource } from '@/lib/station-source';
 
 type LiveTvPlayerProps = {
-  title?: string;
   className?: string;
 };
 
@@ -19,12 +18,9 @@ type PlayerStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
 /**
  * Station live TV — the tvstream.cl feed Deibis runs on elradartv.cl, played through hls.js.
  * The source comes from the tvstream player's own JSON, so it follows his panel settings.
- * Click-to-play; stopTv() tears down HLS so radio/Minuto can take over cleanly.
+ * Click-to-play; stopTv() tears down HLS so the radio can take over cleanly.
  */
-export function LiveTvPlayer({
-  title = 'Señal de la estación',
-  className = '',
-}: LiveTvPlayerProps) {
+export function LiveTvPlayer({ className = '' }: LiveTvPlayerProps) {
   const { isTvActive, startTv, stopTv } = usePlayer();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hlsRef = useRef<Hls | null>(null);
@@ -275,12 +271,8 @@ export function LiveTvPlayer({
         </div>
         {status === 'loading' ? <div className="live-tv__loading">Conectando señal…</div> : null}
       </div>
-      <div className="live-tv__meta">
-        <div>
-          <p className="kicker">TV · Estación</p>
-          <h3>{title}</h3>
-        </div>
-        {errorMessage ? (
+      {errorMessage ? (
+        <div className="live-tv__meta">
           <p className="live-tv__error" role="alert">
             <AlertCircle size={15} />
             <span>{errorMessage}</span>
@@ -288,12 +280,8 @@ export function LiveTvPlayer({
               Reintentar
             </button>
           </p>
-        ) : (
-          <p>
-            Señal oficial de El Radar TV, la misma que se ve en elradartv.cl. Distinta de la radio.
-          </p>
-        )}
-      </div>
+        </div>
+      ) : null}
     </div>
   );
 }

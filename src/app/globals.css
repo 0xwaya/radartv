@@ -948,6 +948,12 @@ main {
   background: rgba(0, 0, 0, 0.6);
 }
 
+.live-tv__frame--playing .live-tv__play {
+  background:
+    linear-gradient(135deg, rgba(128, 255, 0, 0.3), rgba(128, 255, 0, 0.18)),
+    rgba(0, 0, 0, 0.65);
+}
+
 .live-tv__iframe,
 .live-tv__poster {
   position: absolute;
@@ -2069,4 +2075,14 @@ main {
     left: 0.7rem;
     font-size: 2.6rem;
   }
+}
+
+.stream-tile__meta h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stream-tile__meta h3 a:hover,
+.stream-tile__meta h3 a:focus-visible {
+  color: var(--accent);
 }

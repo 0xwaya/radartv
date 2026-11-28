@@ -124,7 +124,6 @@ export const instagramHighlights = [
  * Live signals, matching what Deibis runs on deibisromero.com and elradartv.cl:
  * 1) Radio audio → liveTrack / radioStreamUrl (ipstream MP3, same as the deibisromero.com player)
  * 2) Station TV  → tvstream.cl feed `xzfsepkbtx` (same player as elradartv.cl)
- * 3) Minuto news → minutoEmbed* (tvstream.cl iframe)
  */
 
 /** 1) El Radar Radio — single audio stream URL (canonical on deibisromero.com). */
@@ -159,31 +158,7 @@ export const stationLiveHlsUrl =
 /** Primary station TV URL (HLS). Alias kept for older imports. */
 export const watchLiveUrl = stationLiveHlsUrl;
 
-/** 3) Minuto en la Noticia — news bulletin embed from Deibis (tvstream VideoPlayer). */
-export const minutoEmbedBaseUrl =
-  process.env.NEXT_PUBLIC_MINUTO_EMBED_URL?.trim()?.replace(/[?&]autoplay=1/, '') ||
-  process.env.NEXT_PUBLIC_TV_EMBED_URL?.trim()?.replace(/[?&]autoplay=1/, '') ||
-  'https://panel.tvstream.cl:2020/VideoPlayer/xzfsepkbtx';
-
-export function minutoEmbedSrc(autoplay: boolean) {
-  try {
-    const url = new URL(minutoEmbedBaseUrl);
-    if (autoplay) {
-      url.searchParams.set('autoplay', '1');
-    } else {
-      url.searchParams.delete('autoplay');
-    }
-    return url.toString();
-  } catch {
-    return autoplay ? `${minutoEmbedBaseUrl}?autoplay=1` : minutoEmbedBaseUrl;
-  }
-}
-
-/** @deprecated Use minutoEmbedSrc. */
-export const watchLiveEmbedSrc = minutoEmbedSrc;
-/** @deprecated Use minutoEmbedSrc(true) */
-export const watchLiveEmbedUrl = minutoEmbedSrc(true);
-/** @deprecated Minuto is an iframe embed; station TV uses stationLiveHlsUrl. */
+/** @deprecated Alias for stationLiveHlsUrl. */
 export const watchLiveHlsUrl = stationLiveHlsUrl;
 
 /**
@@ -257,7 +232,6 @@ export const deibisProfile = {
 
 /** Idle posters — branded and distinct, never reused elsewhere on the page. */
 export const stationLivePoster = '/images/poster-station.jpg';
-export const minutoNewsPoster = '/images/poster-minuto.jpg';
 
 export const bioTimeline = [
   {
