@@ -65,7 +65,7 @@ input {
 }
 
 main {
-  padding-bottom: 8rem;
+  padding-bottom: 0;
 }
 
 .page-frame {
@@ -894,7 +894,7 @@ main {
 }
 
 .content-block--finale {
-  padding-bottom: 3rem;
+  padding-bottom: 1rem;
 }
 
 .live-tv {
@@ -1148,7 +1148,7 @@ main {
     #000000;
   border-top: 1px solid var(--line);
   padding: 3.2rem 0 8.8rem;
-  margin-top: 3.5rem;
+  margin-top: 1.5rem;
   position: relative;
   z-index: 10;
 }
