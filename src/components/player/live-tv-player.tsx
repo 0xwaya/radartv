@@ -211,7 +211,7 @@ export function LiveTvPlayer({
 
   return (
     <div className={`live-tv ${className}`.trim()} id="tv-en-vivo">
-      <div className="live-tv__frame">
+      <div className={`live-tv__frame${isPlaying ? ' live-tv__frame--playing' : ''}`}>
         <video
           ref={videoRef}
           className="live-tv__video"
