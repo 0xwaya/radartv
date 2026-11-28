@@ -1927,3 +1927,63 @@ main {
     );
   }
 }
+
+.slogan {
+  position: relative;
+  margin: 0;
+  padding: clamp(2rem, 5vw, 3.4rem) clamp(1.4rem, 4vw, 3rem);
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  overflow: hidden;
+  background:
+    radial-gradient(60% 120% at 0% 0%, rgba(128, 255, 0, 0.1), rgba(128, 255, 0, 0) 70%),
+    var(--panel);
+}
+
+.slogan__mark {
+  position: absolute;
+  top: 0.12em;
+  left: 0.3em;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: clamp(7rem, 16vw, 12rem);
+  line-height: 1;
+  color: rgba(128, 255, 0, 0.14);
+  pointer-events: none;
+}
+
+.slogan__text {
+  position: relative;
+  margin: 0 auto;
+  max-width: 22ch;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+}
+
+.slogan__text em {
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--accent);
+  text-shadow: 0 0 24px rgba(128, 255, 0, 0.35);
+}
+
+.slogan__translation {
+  position: relative;
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.slogan__author {
+  position: relative;
+  margin: 1.2rem 0 0;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--silver);
+}

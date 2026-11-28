@@ -322,3 +322,10 @@ export const ctaBlocks = {
     label: 'Ver TV En Vivo',
   },
 };
+
+export const deibisSlogan = {
+  before: 'Salgamos a ser ',
+  highlight: 'los mejores',
+  after: ', sin pensar en el fracaso',
+  en: 'Let’s go out and be the best, without thinking about failure.',
+};

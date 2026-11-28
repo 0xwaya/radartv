@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { InstagramCurated } from '@/components/instagram-curated';
+import { SloganQuote } from '@/components/slogan-quote';
 import { LiveTvPlayer, WatchLiveButton } from '@/components/player/live-tv-player';
 import { MinutoNewsPlayer, WatchMinutoButton } from '@/components/player/minuto-news-player';
 import { PlayerLaunchButton } from '@/components/player/player-launch-button';
@@ -235,6 +236,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         }
         title={lang === 'es' ? 'Curado desde @deibisromero' : 'Curated from @deibisromero'}
       />
+
+      <SloganQuote lang={lang} />
 
       <section className="shell content-block content-block--finale">
         <div className="finale-panel">
