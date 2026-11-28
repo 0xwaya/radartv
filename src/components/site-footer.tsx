@@ -1,9 +1,43 @@
+import {
+  Facebook,
+  Globe,
+  Home,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Music2,
+  Smartphone,
+  Tv,
+  Twitch,
+  Twitter,
+  User,
+  Youtube,
+  type LucideIcon,
+} from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { BrandLockup } from '@/components/brand-lockup';
 import { appLinks, deibisProfile, officialSites, socialLinks, whatsappLink } from '@/content/site';
 import { externalAnchorProps, instagramBridgePath } from '@/lib/external-href';
+
+const socialIcons: Record<string, LucideIcon> = {
+  Instagram,
+  'Instagram El Radar': Instagram,
+  TikTok: Music2,
+  Facebook,
+  X: Twitter,
+  YouTube: Youtube,
+  Twitch,
+};
+
+const pageLinks: { href: string; label: string; icon: LucideIcon }[] = [
+  { href: '/', label: 'Inicio', icon: Home },
+  { href: '/elradartv', label: 'En Vivo', icon: Tv },
+  { href: '/deibisromero', label: 'Perfil', icon: User },
+  { href: '/epk', label: 'EPK', icon: Globe },
+];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -16,7 +50,7 @@ export function SiteFooter() {
             <BrandLockup className="brand-lockup--footer" />
             <p className="site-footer__desc">
               Portal oficial de Deibis Romero en Chile: TV y radio en vivo, perfil profesional y
-              contacto directo. Sincronizado con deibisromero.com y elradartv.cl.
+              contacto directo.
             </p>
             <Link className="site-footer__ig" href={instagramBridgePath}>
               @deibisromero
@@ -24,49 +58,76 @@ export function SiteFooter() {
           </div>
 
           <div className="site-footer__columns">
-            <div>
+            <div className="site-footer__group site-footer__group--pages">
               <p className="site-footer__title">Explorar</p>
-              <nav className="site-footer__links" aria-label="Navegación">
-                <Link href="/">Inicio</Link>
-                <Link href="/elradartv">En Vivo</Link>
-                <Link href="/deibisromero">Perfil</Link>
-                <Link href="/epk">EPK</Link>
-                <Link href="/elradartv#tv-en-vivo">TV integrada</Link>
-              </nav>
-            </div>
-
-            <div>
-              <p className="site-footer__title">Contacto</p>
-              <nav className="site-footer__links" aria-label="Contacto">
-                <a href={whatsappLink} rel="noopener noreferrer" target="_blank">
-                  WhatsApp
-                </a>
-                <a href={`mailto:${deibisProfile.email}`}>{deibisProfile.email}</a>
-                <span className="site-footer__muted">{deibisProfile.location}</span>
-              </nav>
-            </div>
-
-            <div>
-              <p className="site-footer__title">Redes</p>
-              <nav className="site-footer__links" aria-label="Redes sociales">
-                {socialLinks.map((item) => (
-                  <a key={item.href} {...externalAnchorProps(item.href)}>
-                    {item.label}
-                  </a>
+              <nav className="site-footer__links site-footer__links--chips" aria-label="Navegación">
+                {pageLinks.map(({ href, label, icon: Icon }) => (
+                  <Link key={href} href={href}>
+                    <Icon aria-hidden="true" size={16} />
+                    {label}
+                  </Link>
                 ))}
               </nav>
             </div>
 
-            <div>
+            <div className="site-footer__group site-footer__group--social">
+              <p className="site-footer__title">Redes</p>
+              <nav className="site-footer__links site-footer__links--social" aria-label="Redes sociales">
+                {socialLinks.map((item) => {
+                  const Icon = socialIcons[item.label] ?? Globe;
+                  return (
+                    <a
+                      key={item.href}
+                      aria-label={item.label}
+                      title={item.label}
+                      {...externalAnchorProps(item.href)}
+                    >
+                      <Icon aria-hidden="true" size={18} />
+                      <span>{item.label}</span>
+                      {item.label === 'Instagram El Radar' ? (
+                        <span aria-hidden="true" className="site-footer__badge">
+                          R
+                        </span>
+                      ) : null}
+                    </a>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="site-footer__group site-footer__group--contact">
+              <p className="site-footer__title">Contacto</p>
+              <nav className="site-footer__links" aria-label="Contacto">
+                <a href={whatsappLink} rel="noopener noreferrer" target="_blank">
+                  <MessageCircle aria-hidden="true" size={16} />
+                  WhatsApp
+                </a>
+                <a href={`mailto:${deibisProfile.email}`}>
+                  <Mail aria-hidden="true" size={16} />
+                  {deibisProfile.email}
+                </a>
+                <span className="site-footer__muted">
+                  <MapPin aria-hidden="true" size={16} />
+                  {deibisProfile.location}
+                </span>
+              </nav>
+            </div>
+
+            <div className="site-footer__group site-footer__group--sites">
               <p className="site-footer__title">Sitios y apps</p>
-              <nav className="site-footer__links" aria-label="Sitios y aplicaciones">
+              <nav
+                className="site-footer__links site-footer__links--chips"
+                aria-label="Sitios y aplicaciones"
+              >
                 {officialSites.map((item) => (
                   <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
+                    <Globe aria-hidden="true" size={16} />
                     {item.label}
                   </a>
                 ))}
                 {appLinks.map((item) => (
                   <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
+                    <Smartphone aria-hidden="true" size={16} />
                     {item.label}
                   </a>
                 ))}
