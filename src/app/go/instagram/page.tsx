@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { InstagramCurated } from '@/components/instagram-curated';
 import {
   elRadarInstagramUrl,
-  instagramHighlights,
   instagramProfileUrl,
   siteUrl,
 } from '@/content/site';
@@ -89,20 +87,6 @@ export default async function GoInstagramPage({ searchParams }: GoInstagramPageP
                 Ir a {profiles[key].handle}
               </Link>
             ))}
-        </div>
-        <div className="go-instagram__strip">
-          {instagramHighlights.slice(0, 3).map((item) => (
-            <figure key={item.id} className="go-instagram__shot">
-              <Image
-                alt={item.title}
-                className="go-instagram__shot-img"
-                height={220}
-                src={item.image}
-                width={320}
-              />
-              <figcaption>{item.tag}</figcaption>
-            </figure>
-          ))}
         </div>
       </section>
 

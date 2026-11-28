@@ -99,7 +99,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               fill
               priority
               sizes="(max-width: 980px) 100vw, 58vw"
-              src={deibisProfile.heroImage}
+              src={deibisProfile.image}
             />
           </div>
         </div>
@@ -183,19 +183,32 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <article key={stream.id} className="stream-tile">
               <a
                 aria-label={`${t.openStream}: ${stream.title}`}
-                className="stream-tile__media"
+                className={`stream-tile__media${stream.thumbnail ? '' : ' stream-tile__media--brand'}`}
                 href={stream.url}
                 rel="noreferrer"
                 target="_blank"
               >
-                <Image
-                  alt={stream.title}
-                  className="stream-tile__image"
-                  height={270}
-                  src={stream.thumbnail}
-                  width={480}
-                />
-                <span className="stream-tile__shade" />
+                {stream.thumbnail ? (
+                  <>
+                    <Image
+                      alt={stream.title}
+                      className="stream-tile__image"
+                      height={720}
+                      sizes="(max-width: 900px) 100vw, 33vw"
+                      src={stream.thumbnail}
+                      width={1280}
+                    />
+                    <span className="stream-tile__shade" />
+                  </>
+                ) : (
+                  <Image
+                    alt=""
+                    className="stream-tile__brand-mark"
+                    height={384}
+                    src="/images/dr-r.jpg"
+                    width={384}
+                  />
+                )}
               </a>
               <div className="stream-tile__meta">
                 <p className="kicker">YouTube</p>

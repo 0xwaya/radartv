@@ -88,14 +88,13 @@ export const appLinks = [
   },
 ];
 
-/** Curated highlights aligned with @deibisromero themes (IG is login-walled; visuals cached locally). */
+/** Text-only highlights for the Instagram section (IG embeds need a login, so no cached thumbnails). */
 export const instagramHighlights = [
   {
     id: 'entrevista',
     tag: 'Entrevista',
     title: 'Estudio abierto',
     caption: 'Deibis al aire en Noticias al Día: micrófono, invitados y el ritmo del set de El Radar.',
-    image: '/images/curated/OtQoAX_udno.jpg',
     href: instagramProfileUrl,
   },
   {
@@ -103,7 +102,6 @@ export const instagramHighlights = [
     tag: 'Actualidad',
     title: 'Cobertura en terreno',
     caption: 'Señal en vivo desde el lugar de los hechos — el pulso diario que también vive en el feed.',
-    image: '/images/curated/P-azZUZCTrk.jpg',
     href: instagramProfileUrl,
   },
   {
@@ -111,7 +109,6 @@ export const instagramHighlights = [
     tag: 'Chile',
     title: 'Historias del Biobío',
     caption: 'Mercados, territorio y reportajes locales desde Concepción y alrededores.',
-    image: '/images/curated/Kh1x9NT2Ln0.jpg',
     href: instagramProfileUrl,
   },
   {
@@ -119,7 +116,6 @@ export const instagramHighlights = [
     tag: 'Bastidores',
     title: 'Fuera de micrófono',
     caption: 'Comunidad y vida cotidiana — lo que Instagram muestra antes que el portal.',
-    image: '/images/curated/ims3HTrkG3k.jpg',
     href: instagramProfileUrl,
   },
 ];
@@ -238,8 +234,6 @@ export const deibisProfile = {
   name: 'Deibis Romero',
   role: 'Locutor y Presentador',
   image: '/images/deibis-portrait.jpg',
-  /** Atmosphere crop for the home hero (studio still). */
-  heroImage: '/images/deibis-hero.jpg',
   email: 'producciones@deibisromero.com',
   location: 'Concepción, Chile',
   intro:
@@ -251,9 +245,9 @@ export const deibisProfile = {
   ],
 };
 
-/** Idle posters — distinct stills so station TV and Minuto never share the same thumb. */
-export const stationLivePoster = '/images/curated/OtQoAX_udno.jpg';
-export const minutoNewsPoster = '/images/curated/P-azZUZCTrk.jpg';
+/** Idle posters — branded and distinct, never reused elsewhere on the page. */
+export const stationLivePoster = '/images/poster-station.jpg';
+export const minutoNewsPoster = '/images/poster-minuto.jpg';
 
 export const bioTimeline = [
   {

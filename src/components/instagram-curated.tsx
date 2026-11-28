@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { instagramHighlights, instagramProfileUrl } from '@/content/site';
@@ -46,22 +45,12 @@ export function InstagramCurated({
       </div>
 
       <div className="ig-curated__grid">
-        {instagramHighlights.map((item, index) => (
+        {instagramHighlights.map((item) => (
           <article
             key={item.id}
-            className={`ig-tile${index === 0 ? ' ig-tile--feature' : ''}`}
+            className="ig-tile"
           >
-            <div className="ig-tile__media">
-              <Image
-                alt={item.title}
-                className="ig-tile__image"
-                fill
-                sizes="(max-width: 900px) 100vw, 40vw"
-                src={item.image}
-              />
-              <span className="ig-tile__shade" />
-              <span className="ig-tile__tag">{item.tag}</span>
-            </div>
+            <span className="ig-tile__tag">{item.tag}</span>
             <div className="ig-tile__copy">
               <h3>{item.title}</h3>
               <p>{item.caption}</p>
