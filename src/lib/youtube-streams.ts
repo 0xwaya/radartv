@@ -2,7 +2,7 @@ export type StreamItem = {
   id: string;
   title: string;
   url: string;
-  thumbnail: string;
+  thumbnail: string | null;
 };
 
 const STREAMS_URL = 'https://www.youtube.com/@deibisromerolocutor/streams';
@@ -13,15 +13,33 @@ const FALLBACK_STREAMS: StreamItem[] = [
     id: 'canal-streams',
     title: 'Ver todos los streams en el canal oficial',
     url: STREAMS_URL,
-    thumbnail: 'https://i.ytimg.com/vi_webp/live/default.webp',
+    thumbnail: null,
   },
   {
     id: 'canal-home',
     title: 'Canal de Deibis Romero en YouTube',
     url: 'https://www.youtube.com/@deibisromerolocutor',
-    thumbnail: 'https://i.ytimg.com/vi_webp/default/default.webp',
+    thumbnail: null,
   },
 ];
+
+const THUMBNAIL_SIZES = ['maxresdefault', 'sddefault'] as const;
+
+/** Prefers the largest real thumbnail; returns null rather than a stretched small one. */
+async function bestThumbnail(videoId: string): Promise<string | null> {
+  for (const size of THUMBNAIL_SIZES) {
+    const url = `https://i.ytimg.com/vi/${videoId}/${size}.jpg`;
+    try {
+      const head = await fetch(url, { method: 'HEAD', next: { revalidate: 86400 } });
+      if (head.ok) {
+        return url;
+      }
+    } catch {
+      /* try the next size */
+    }
+  }
+  return null;
+}
 
 function decodeTitle(value: string) {
   return value
@@ -47,31 +65,47 @@ export async function getTopStreams(limit = 6): Promise<StreamItem[]> {
     }
 
     const html = await response.text();
-    const regex = /"videoId":"([a-zA-Z0-9_-]{11})"[\s\S]*?"title":\{"runs":\[\{"text":"([^"]+)"/g;
-
     const seen = new Set<string>();
     const items: StreamItem[] = [];
 
-    for (const match of html.matchAll(regex)) {
-      const [, videoId, rawTitle] = match;
-      if (seen.has(videoId)) {
-        continue;
+    const push = (videoId: string, rawTitle: string) => {
+      if (seen.has(videoId) || items.length >= limit) {
+        return;
       }
       seen.add(videoId);
-
       items.push({
         id: videoId,
         title: decodeTitle(rawTitle),
         url: `${WATCH_URL}${videoId}`,
-        thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+        thumbnail: null,
       });
+    };
 
-      if (items.length >= limit) {
-        break;
+    // Current YouTube layout: each video is a lockup with its title followed by its contentId.
+    const lockupTitle = '"lockupMetadataViewModel":{"title":{"content":"';
+    for (const chunk of html.split(lockupTitle).slice(1)) {
+      const title = chunk.match(/^((?:[^"\\]|\\.)+)"/);
+      const id = chunk.match(/"contentId":"([a-zA-Z0-9_-]{11})","contentType":"LOCKUP_CONTENT_TYPE_VIDEO"/);
+      if (title && id) {
+        push(id[1], title[1]);
       }
     }
 
-    return items.length > 0 ? items : FALLBACK_STREAMS;
+    // Legacy layout.
+    if (items.length === 0) {
+      const legacy = /"videoRenderer":\{"videoId":"([a-zA-Z0-9_-]{11})"[\s\S]*?"title":\{"runs":\[\{"text":"([^"]+)"/g;
+      for (const match of html.matchAll(legacy)) {
+        push(match[1], match[2]);
+      }
+    }
+
+    if (items.length === 0) {
+      return FALLBACK_STREAMS;
+    }
+
+    return Promise.all(
+      items.map(async (item) => ({ ...item, thumbnail: await bestThumbnail(item.id) })),
+    );
   } catch {
     return FALLBACK_STREAMS;
   }
