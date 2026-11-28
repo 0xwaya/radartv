@@ -22,3 +22,21 @@ export function SloganQuote({ lang = 'es' }: SloganQuoteProps) {
     </section>
   );
 }
+
+export function SloganRibbon() {
+  return (
+    <div className="shell slogan-ribbon-wrap reveal">
+      <figure className="slogan-ribbon">
+        <span aria-hidden="true" className="slogan-ribbon__mark">
+          “
+        </span>
+        <blockquote className="slogan-ribbon__text" lang="es">
+          {deibisSlogan.before}
+          <em>{deibisSlogan.highlight}</em>
+          {deibisSlogan.after}
+        </blockquote>
+        <figcaption className="slogan-ribbon__author">Deibis Romero</figcaption>
+      </figure>
+    </div>
+  );
+}
