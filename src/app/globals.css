@@ -2086,3 +2086,52 @@ main {
 .stream-tile__meta h3 a:focus-visible {
   color: var(--accent);
 }
+
+.live-tv__fullscreen {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.live-tv__fullscreen:hover,
+.live-tv__fullscreen:focus-visible {
+  border-color: rgba(128, 255, 0, 0.5);
+  color: var(--accent);
+}
+
+.live-tv__frame:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.live-tv__frame:fullscreen .live-tv__video {
+  object-fit: contain;
+}
+
+.live-tv__frame:fullscreen .live-tv__overlay {
+  padding: 1.25rem 1.5rem;
+  transition: opacity 0.3s ease;
+}
+
+.live-tv__frame--idle {
+  cursor: none;
+}
+
+.live-tv__frame--idle .live-tv__overlay {
+  opacity: 0;
+}
+
+.live-tv__frame--idle .live-tv__controls {
+  pointer-events: none;
+}
