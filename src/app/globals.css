@@ -935,8 +935,17 @@ main {
   padding: 1rem;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 28%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, transparent 38%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, transparent 22%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, transparent 30%);
+  transition: background 0.25s ease;
+}
+
+.live-tv__frame--playing .live-tv__overlay {
+  background: none;
+}
+
+.live-tv__frame--playing .live-tv__external {
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .live-tv__iframe,
@@ -961,8 +970,8 @@ main {
   align-items: flex-start;
   padding: 1rem;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 30%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.78) 0%, transparent 42%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, transparent 24%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, transparent 34%);
 }
 
 .live-tv__idle .live-tv__play {
