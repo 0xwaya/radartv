@@ -2135,3 +2135,136 @@ main {
 .live-tv__frame--idle .live-tv__controls {
   pointer-events: none;
 }
+
+.site-footer__links a,
+.site-footer__muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.site-footer__links svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.site-footer__badge {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .site-footer__links--chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .site-footer__links--chips a {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    padding: 2rem 0 8.8rem;
+  }
+
+  .site-footer__shell,
+  .site-footer__top {
+    gap: 1.4rem;
+  }
+
+  .site-footer__desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .site-footer__ig {
+    margin-top: 0.8rem;
+  }
+
+  .site-footer__columns {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .site-footer__group--pages {
+    order: 1;
+  }
+
+  .site-footer__group--social {
+    order: 2;
+  }
+
+  .site-footer__group--contact {
+    order: 3;
+  }
+
+  .site-footer__group--sites {
+    order: 4;
+  }
+
+  .site-footer__title {
+    margin: 0 0 0.6rem;
+  }
+
+  .site-footer__links--social {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .site-footer__links--social a {
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .site-footer__links--social a {
+    position: relative;
+  }
+
+  .site-footer__badge {
+    position: absolute;
+    right: -0.2rem;
+    bottom: -0.2rem;
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .site-footer__links--social span:not(.site-footer__badge) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .site-footer__group--contact .site-footer__links {
+    gap: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .site-footer__links--chips a {
+    font-size: 0.92rem;
+  }
+
+  .site-footer__bar {
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+}
