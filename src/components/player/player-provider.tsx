@@ -11,17 +11,16 @@ import {
 } from 'react';
 
 import { deibisProfile, liveTrack, type Track } from '@/content/site';
-import { LIVE_TV_PLAY_EVENT, MINUTO_PLAY_EVENT } from '@/lib/live-media-events';
+import { LIVE_TV_PLAY_EVENT } from '@/lib/live-media-events';
 
 /** Exactly one live medium may own audio/video at a time. */
-export type ActiveMedium = 'none' | 'radio' | 'tv' | 'minuto';
+export type ActiveMedium = 'none' | 'radio' | 'tv';
 
 type PlayerContextValue = {
   currentTrack: Track | null;
   isPlaying: boolean;
   isLoading: boolean;
   isTvActive: boolean;
-  isMinutoActive: boolean;
   activeMedium: ActiveMedium;
   volume: number;
   errorMessage: string | null;
@@ -29,8 +28,6 @@ type PlayerContextValue = {
   togglePlayback: () => Promise<void>;
   startTv: () => void;
   stopTv: () => void;
-  startMinuto: () => void;
-  stopMinuto: () => void;
   setVolume: (volume: number) => void;
   stop: () => void;
   clearError: () => void;
@@ -80,24 +77,17 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isTvActive, setIsTvActive] = useState(false);
-  const [isMinutoActive, setIsMinutoActive] = useState(false);
   const [volume, setVolumeState] = useState(0.72);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const activeMedium: ActiveMedium = isMinutoActive
-    ? 'minuto'
-    : isTvActive
-      ? 'tv'
-      : isPlaying || isLoading
-        ? 'radio'
-        : 'none';
+  const activeMedium: ActiveMedium = isTvActive
+    ? 'tv'
+    : isPlaying || isLoading
+      ? 'radio'
+      : 'none';
 
   const stopTv = useCallback(() => {
     setIsTvActive(false);
-  }, []);
-
-  const stopMinuto = useCallback(() => {
-    setIsMinutoActive(false);
   }, []);
 
   const stopRadio = useCallback(() => {
@@ -114,23 +104,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const startTv = useCallback(() => {
     stopRadio();
-    stopMinuto();
     setIsTvActive(true);
     document.getElementById('tv-en-vivo')?.scrollIntoView({
       behavior: 'smooth',
       block: 'center',
     });
-  }, [stopMinuto, stopRadio]);
-
-  const startMinuto = useCallback(() => {
-    stopRadio();
-    stopTv();
-    setIsMinutoActive(true);
-    document.getElementById('minuto-noticia')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
-    });
-  }, [stopRadio, stopTv]);
+  }, [stopRadio]);
 
   useEffect(() => {
     const audio = ensureAudioElement(audioRef);
@@ -195,14 +174,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onPlayTv = () => startTv();
-    const onPlayMinuto = () => startMinuto();
     window.addEventListener(LIVE_TV_PLAY_EVENT, onPlayTv);
-    window.addEventListener(MINUTO_PLAY_EVENT, onPlayMinuto);
     return () => {
       window.removeEventListener(LIVE_TV_PLAY_EVENT, onPlayTv);
-      window.removeEventListener(MINUTO_PLAY_EVENT, onPlayMinuto);
     };
-  }, [startMinuto, startTv]);
+  }, [startTv]);
 
   const playTrack = useCallback(
     async (track: Track) => {
@@ -213,9 +189,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      // Exclusive: radio kills station TV and Minuto so nothing overlaps.
+      // Exclusive: radio kills station TV so nothing overlaps.
       stopTv();
-      stopMinuto();
 
       const audio = ensureAudioElement(audioRef);
       setCurrentTrack(track);
@@ -249,7 +224,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         }
       }
     },
-    [stopMinuto, stopTv],
+    [stopTv],
   );
 
   const togglePlayback = useCallback(async () => {
@@ -263,7 +238,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (audio.paused) {
       try {
         stopTv();
-        stopMinuto();
         setErrorMessage(null);
         setIsLoading(true);
         await audio.play();
@@ -276,7 +250,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     }
 
     audio.pause();
-  }, [currentTrack, playTrack, stopMinuto, stopTv]);
+  }, [currentTrack, playTrack, stopTv]);
 
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) {
@@ -318,7 +292,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     isPlaying,
     isLoading,
     isTvActive,
-    isMinutoActive,
     activeMedium,
     volume,
     errorMessage,
@@ -326,8 +299,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     togglePlayback,
     startTv,
     stopTv,
-    startMinuto,
-    stopMinuto,
     setVolume,
     stop,
     clearError,

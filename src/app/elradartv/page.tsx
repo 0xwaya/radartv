@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { RadarVector } from '@/components/radar-vector';
 import { InstagramCurated } from '@/components/instagram-curated';
 import { LiveTvPlayer, WatchLiveButton } from '@/components/player/live-tv-player';
-import { MinutoNewsPlayer, WatchMinutoButton } from '@/components/player/minuto-news-player';
 import { PlayerLaunchButton } from '@/components/player/player-launch-button';
 import { SectionHeading } from '@/components/section-heading';
 import {
@@ -40,7 +39,6 @@ export default function ElRadarTvPage() {
           <div className="hero__actions">
             <PlayerLaunchButton track={liveTrack} />
             <WatchLiveButton />
-            <WatchMinutoButton />
           </div>
         </div>
         <div className="hero__visual hero__visual--radar">
@@ -55,15 +53,6 @@ export default function ElRadarTvPage() {
           description="La señal oficial de El Radar TV (tvstream.cl), la misma que se ve en elradartv.cl. Distinta de la radio."
         />
         <LiveTvPlayer />
-      </section>
-
-      <section className="shell content-block">
-        <SectionHeading
-          eyebrow="Noticias · Minuto"
-          title="Minuto en la Noticia"
-          description="Embed tvstream.cl que envió Deibis para el boletín informativo — no es la señal de la estación."
-        />
-        <MinutoNewsPlayer />
       </section>
 
       <section className="shell content-block">
