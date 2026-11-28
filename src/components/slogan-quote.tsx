@@ -11,7 +11,6 @@ export function SloganQuote({ lang = 'es' }: SloganQuoteProps) {
         <span aria-hidden="true" className="slogan__mark">
           “
         </span>
-        <figcaption className="slogan__label">{deibisSlogan.label[lang]}</figcaption>
         <blockquote className="slogan__text" lang="es">
           {deibisSlogan.before}
           <em>{deibisSlogan.highlight}</em>

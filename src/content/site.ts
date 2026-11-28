@@ -324,9 +324,8 @@ export const ctaBlocks = {
 };
 
 export const deibisSlogan = {
-  label: { es: 'Mi frase al finalizar cada producción', en: 'My closing line at the end of every show' },
   before: 'Salgamos a ser ',
   highlight: 'los mejores',
-  after: ', sin pensar en el fracaso…',
+  after: ', sin pensar en el fracaso',
   en: 'Let’s go out and be the best, without thinking about failure.',
 };
