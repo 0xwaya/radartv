@@ -3,7 +3,9 @@
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+
+import { useLang } from '@/components/lang-provider';
 
 import { BrandLockup } from './brand-lockup';
 
@@ -14,12 +16,7 @@ function withLang(href: string, lang: 'es' | 'en') {
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const [currentLang, setCurrentLang] = useState<'es' | 'en'>('es');
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setCurrentLang(params.get('lang') === 'en' ? 'en' : 'es');
-  }, []);
+  const { lang: currentLang, setLang } = useLang();
 
   const nextLang: 'es' | 'en' = currentLang === 'es' ? 'en' : 'es';
 
@@ -53,6 +50,7 @@ export function SiteHeader() {
         <Link
           className="lang-toggle"
           href={withLang(pathname || '/', nextLang)}
+          onClick={() => setLang(nextLang)}
           title={currentLang === 'es' ? 'Switch to English' : 'Cambiar a Español'}
         >
           <span className="lang-toggle__emoji" aria-label={nextLang === 'en' ? 'English' : 'Español'}>
