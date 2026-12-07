@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { LiveTvPlayer, WatchLiveButton } from '@/components/player/live-tv-player';
 import { PlayerLaunchButton } from '@/components/player/player-launch-button';
@@ -52,6 +53,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       ? 'Colaboraciones, entrevistas, eventos y contrataciones.'
       : 'Collaborations, interviews, events, and bookings.',
     openWhatsapp: es ? 'Escribir por WhatsApp' : 'Message on WhatsApp',
+    filmLabel: es ? 'Participación especial' : 'Special appearance',
+    filmKicker: es ? 'Participación especial' : 'Special appearance',
+    filmTitle: es
+      ? 'Deibis Romero es el periodista en Secuestrada: La Película'
+      : 'Deibis Romero plays the journalist in Secuestrada: La Película',
+    filmCta: es ? 'Conocer más' : 'Learn more',
     socialTitle: es ? 'Sigue la señal' : 'Follow the signal',
   };
 
@@ -94,6 +101,24 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       </section>
 
       <SloganRibbon />
+
+      <aside aria-label={t.filmLabel} className="shell film-strip reveal">
+        <Link className="film-strip__link" href="/deibisromero#secuestrada">
+          <Image
+            alt=""
+            className="film-strip__poster"
+            height={512}
+            sizes="56px"
+            src="/images/secuestrada-icon.jpg"
+            width={512}
+          />
+          <span className="film-strip__text">
+            <span className="kicker">{t.filmKicker}</span>
+            <span className="film-strip__title">{t.filmTitle}</span>
+          </span>
+          <span className="film-strip__cta">{t.filmCta}</span>
+        </Link>
+      </aside>
 
       <section className="shell content-block" id="en-vivo">
         <SectionHeading eyebrow={t.tvEyebrow} title={t.tvTitle} description={t.tvDesc} />
