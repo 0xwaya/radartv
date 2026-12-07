@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 
 import { PlayerLaunchButton } from '@/components/player/player-launch-button';
+import { SecuestradaSpotlight } from '@/components/secuestrada-spotlight';
 import { SloganQuote } from '@/components/slogan-quote';
 import { SectionHeading } from '@/components/section-heading';
 import {
@@ -70,37 +71,7 @@ export default function DeibisRomeroPage() {
           title="Deibis Romero en Secuestrada"
           description="Aparición en la película venezolana basada en hechos reales, donde interpreta al periodista."
         />
-        <div className="card card--feature film-feature">
-          <Image
-            alt="Póster de Secuestrada: La Película"
-            className="film-feature__poster"
-            height={1024}
-            sizes="(max-width: 640px) 70vw, 280px"
-            src="/images/secuestrada-poster.jpg"
-            width={918}
-          />
-          <div>
-            <p className="kicker">Secuestrada · La Película</p>
-            <h3>Basada en hechos reales</h3>
-            <p>
-              Deibis Romero participa como el periodista en esta película venezolana de Producciones GAIA, escrita por
-              Kilbert Mayor.
-            </p>
-            <div className="hero__actions">
-              <a
-                className="button button--primary"
-                href="https://www.instagram.com/secuestrada.film/"
-                rel="noreferrer"
-                target="_blank"
-              >
-                Seguir la película
-              </a>
-              <a className="text-link" href="/images/secuestrada-reparto.jpg" rel="noreferrer" target="_blank">
-                Ver el reparto
-              </a>
-            </div>
-          </div>
-        </div>
+        <SecuestradaSpotlight />
       </section>
 
       <section className="shell content-block">
