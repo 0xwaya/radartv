@@ -134,6 +134,38 @@ export default function DeibisRomeroPage() {
       </section>
 
       <section className="shell content-block">
+        <SectionHeading
+          eyebrow="Participación especial"
+          title="Deibis Romero en Secuestrada"
+          description="Aparición en la película venezolana basada en hechos reales, donde interpreta al periodista."
+        />
+        <div className="card" style={{ display: 'grid', gridTemplateColumns: 'minmax(180px, 280px) 1fr', gap: '1.5rem', alignItems: 'center' }}>
+          <Image
+            alt="Póster de Secuestrada: La Película"
+            height={500}
+            src="/images/secuestrada-poster.jpg"
+            style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
+            width={400}
+          />
+          <div>
+            <p className="kicker">Secuestrada · La Película</p>
+            <h3>Basada en hechos reales</h3>
+            <p>Deibis Romero participa como el periodista en esta producción de Producciones GAIA, escrita por Kilbert Mayor.</p>
+            <div className="hero__actions" style={{ marginTop: '1rem' }}>
+              <a
+                className="button button--primary"
+                href="https://www.instagram.com/secuestrada.film/"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Seguir la película
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="shell content-block">
         <div className="cta-panel card card--feature">
           <div>
             <p className="kicker">Kit de prensa</p>
