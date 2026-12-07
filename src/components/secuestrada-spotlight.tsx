@@ -25,22 +25,15 @@ const cast: Shot = {
 };
 
 function lockScroll() {
-  const y = window.scrollY;
-  document.body.dataset.lightboxScroll = String(y);
-  document.body.style.position = 'fixed';
-  document.body.style.top = `-${y}px`;
-  document.body.style.left = '0';
-  document.body.style.right = '0';
+  document.documentElement.classList.add('lightbox-open');
 }
 
 function unlockScroll() {
-  const y = Number(document.body.dataset.lightboxScroll || '0');
-  document.body.style.position = '';
-  document.body.style.top = '';
-  document.body.style.left = '';
-  document.body.style.right = '';
-  delete document.body.dataset.lightboxScroll;
-  window.scrollTo(0, y);
+  document.documentElement.classList.remove('lightbox-open');
+}
+
+function isPlainClick(event: MouseEvent<HTMLAnchorElement>) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
 export function SecuestradaSpotlight() {
@@ -52,12 +45,11 @@ export function SecuestradaSpotlight() {
     if (!dialog || !shot || dialog.open) return;
     dialog.showModal();
     lockScroll();
-    return () => {
-      if (document.body.dataset.lightboxScroll) unlockScroll();
-    };
+    return () => unlockScroll();
   }, [shot]);
 
   function open(next: Shot, event: MouseEvent<HTMLAnchorElement>) {
+    if (!isPlainClick(event)) return;
     if (typeof dialogRef.current?.showModal !== 'function') return;
     event.preventDefault();
     setShot(next);
@@ -68,7 +60,7 @@ export function SecuestradaSpotlight() {
   }
 
   function onClose() {
-    if (document.body.dataset.lightboxScroll) unlockScroll();
+    unlockScroll();
     setShot(null);
   }
 

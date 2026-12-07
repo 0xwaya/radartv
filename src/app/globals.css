@@ -27,6 +27,16 @@ html {
   scroll-behavior: smooth;
 }
 
+html.lightbox-open,
+html.lightbox-open body {
+  overflow: hidden;
+}
+
+html.lightbox-open {
+  scrollbar-gutter: stable;
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
   background:
