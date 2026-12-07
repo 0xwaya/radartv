@@ -222,7 +222,7 @@ export const deibisProfile = {
   email: 'producciones@deibisromero.com',
   location: 'Concepción, Chile',
   intro:
-    'Locutor venezolano con trayectoria en radio, televisión y producción digital. Desde Concepción opera El Radar TV y Radio (señal 24/7), colabora con Radio Energía 95.7 / 101.9 FM y ofrece voz profesional para marcas y medios.',
+    'Locutor venezolano con trayectoria en radio, televisión y producción digital. Desde Concepción opera El Radar TV y Radio (señal 24/7), colabora con Radio Energía 95.7 / 101.9 FM y ofrece voz profesional para marcas y medios. Participa como el periodista en la película Secuestrada.',
   stats: [
     { label: 'Enfoque', value: 'Radio + TV + Voz' },
     { label: 'Base actual', value: 'Concepción, Chile' },
@@ -249,6 +249,10 @@ export const bioTimeline = [
   {
     year: '2021-2022',
     text: 'Lleva El Radar a Radio Chévere en Chile, se radica en Concepción y colabora con Radio Vive Tu Puerto, RDO Televisión y TV8. Lanza su radio online en deibisromero.com y apps en Play Store / WikiPlay.',
+  },
+  {
+    year: 'Cine',
+    text: 'Participación especial como el periodista en “Secuestrada: La Película”, producción venezolana de Producciones GAIA, escrita por Kilbert Mayor y basada en hechos reales.',
   },
   {
     year: 'Hoy',
